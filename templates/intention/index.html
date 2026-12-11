@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Intention Catalog</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    :root {
+      color-scheme: light dark;
+      interpolate-size: allow-keywords;
+      scrollbar-gutter: stable;
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+
+      --paper: light-dark(oklch(0.985 0 none), oklch(0.16 0 none));
+      --panel: light-dark(oklch(0.955 0 none), oklch(0.205 0 none));
+      --ink: light-dark(oklch(0.2 0 none), oklch(0.95 0 none));
+      --muted: light-dark(oklch(0.45 0 none), oklch(0.7 0 none));
+      --line: light-dark(oklch(0.84 0 none), oklch(0.3 0 none));
+      --accent: light-dark(oklch(0.47 0.13 230), oklch(0.74 0.12 230));
+      --accent-hover: color-mix(in oklch, var(--accent), var(--ink) 18%);
+
+      --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", Palatino, Georgia, serif;
+      --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.35rem);
+      --space-page: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--ui);
+      font-size: var(--text-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    h1, h2, h3, h4 { text-wrap: balance; font-family: var(--serif); margin: 0; }
+    h1 { font-size: var(--text-h1); }
+    a { color: var(--accent); touch-action: manipulation; }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover { color: var(--accent-hover); }
+    }
+    a:active { opacity: 0.78; }
+    :focus-visible { outline: max(2px, 0.08em) solid currentColor; outline-offset: 0.25em; }
+
+    .content-grid {
+      --gutter: 1.25rem;
+      --content: 54rem;
+      --breakout: 66rem;
+      display: grid;
+      grid-template-columns:
+        [full-width-start] minmax(var(--gutter), 1fr)
+        [breakout-start] minmax(0, calc((var(--breakout) - var(--content)) / 2))
+        [content-start] min(100% - var(--gutter) * 2, var(--content)) [content-end]
+        minmax(0, calc((var(--breakout) - var(--content)) / 2)) [breakout-end]
+        minmax(var(--gutter), 1fr) [full-width-end];
+      padding-block: var(--space-page);
+      row-gap: 1.25rem;
+    }
+    .content-grid > * { grid-column: content; }
+    .lede, .note { color: var(--muted); margin: 0; }
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      overflow: clip;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: start;
+      padding-block: 0.7rem;
+      padding-inline: 0.85rem;
+      border-block-end: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    tr:last-child td { border-block-end: 0; }
+  </style>
+</head>
+<body>
+  <main class="content-grid">
+    <header>
+      <h1>Intention Catalog</h1>
+    </header>
+    <p class="lede">Append-only visual proposals for substantial changes. Editable on the authoring PR; frozen on merge alongside derived code, tests, and runtime.</p>
+    <p class="note">Preview base URL (commit-pinned in CI): <code>https://example.invalid/preview/&lt;commit-sha&gt;/intention/</code></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Intention</th><th>Status</th><th>BDR / ADR</th></tr>
+        </thead>
+        <tbody>
+          <tr data-intention-id="001" data-status="draft">
+            <td><code>001</code></td>
+            <td><a href="001-template.html">First substantial proposal</a></td>
+            <td>Draft (active PR)</td>
+            <td><code>BDR-001</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

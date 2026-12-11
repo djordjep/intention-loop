@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Intention 001 · Single-Page Hyperlinked Loop &amp; Three-Repo Architecture</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    :root {
+      color-scheme: light dark;
+      interpolate-size: allow-keywords;
+      scrollbar-gutter: stable;
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+
+      --paper: light-dark(oklch(0.985 0 none), oklch(0.16 0 none));
+      --panel: light-dark(oklch(0.955 0 none), oklch(0.205 0 none));
+      --ink: light-dark(oklch(0.2 0 none), oklch(0.95 0 none));
+      --muted: light-dark(oklch(0.45 0 none), oklch(0.7 0 none));
+      --line: light-dark(oklch(0.84 0 none), oklch(0.3 0 none));
+      --accent: light-dark(oklch(0.47 0.13 230), oklch(0.74 0.12 230));
+      --accent-hover: color-mix(in oklch, var(--accent), var(--ink) 18%);
+      --accent-subtle: color-mix(in oklch, var(--accent) 12%, transparent);
+
+      --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", Palatino, Georgia, serif;
+      --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.35rem);
+      --text-h2: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --space-page: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--ui);
+      font-size: var(--text-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    h1, h2, h3, h4 { text-wrap: balance; font-family: var(--serif); margin: 0; }
+    h1 { font-size: var(--text-h1); }
+    h2 { font-size: var(--text-h2); }
+    h3 { font-size: 1.05rem; font-family: var(--ui); }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); touch-action: manipulation; }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover { color: var(--accent-hover); }
+    }
+    a:active { opacity: 0.78; }
+    :focus-visible { outline: max(2px, 0.08em) solid currentColor; outline-offset: 0.25em; }
+
+    .content-grid {
+      --gutter: 1.25rem;
+      --content: 48rem;
+      --breakout: 64rem;
+      display: grid;
+      grid-template-columns:
+        [full-width-start] minmax(var(--gutter), 1fr)
+        [breakout-start] minmax(0, calc((var(--breakout) - var(--content)) / 2))
+        [content-start] min(100% - var(--gutter) * 2, var(--content)) [content-end]
+        minmax(0, calc((var(--breakout) - var(--content)) / 2)) [breakout-end]
+        minmax(var(--gutter), 1fr) [full-width-end];
+      padding-block: var(--space-page);
+      row-gap: 1.5rem;
+    }
+    .content-grid > * { grid-column: content; }
+    .content-grid > .breakout { grid-column: breakout; }
+
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .card, .diagram-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      padding-block: 1rem;
+      padding-inline: 1.15rem;
+      display: grid;
+      row-gap: 0.5rem;
+      overflow: clip;
+    }
+    section { display: grid; row-gap: 0.75rem; }
+    ul, ol { margin: 0; padding-inline-start: 1.3rem; display: grid; row-gap: 0.35rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding-block: 0.1rem;
+      padding-inline: 0.45rem;
+      border-radius: 0.35rem;
+      background: var(--accent-subtle);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="content-grid" data-intention-id="001" data-status="active">
+    <p class="meta"><a href="index.html">← Catalog</a> · Intention <code>001</code> · Status: <code>active</code> · Date: 2026-12-11</p>
+
+    <header>
+      <h1>Single-page hyperlinked loop &amp; three-repo architecture</h1>
+      <p class="meta">Gather the nine Oct–Dec 2026 essays into one scannable specification index (`README.md`) backed by deep-dive stage, concept, and porting documents.</p>
+    </header>
+
+    <figure class="diagram-card breakout" aria-label="Three-repository ecosystem diagram">
+      <svg viewBox="0 0 720 170" role="img" aria-labelledby="fig-arch">
+        <title id="fig-arch">README single-page index links out to loop, concepts, porting, and map; sibling repos provide skills and JS reference stack</title>
+        <rect x="20" y="25" width="210" height="120" rx="10" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <text x="125" y="62" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">intention-loop (this repo)</text>
+        <text x="125" y="88" text-anchor="middle" fill="currentColor" font-size="12">1-page README loop</text>
+        <text x="125" y="108" text-anchor="middle" fill="currentColor" font-size="12">loop/ · concepts/ · porting/</text>
+
+        <line x1="230" y1="85" x2="265" y2="85" stroke="currentColor" stroke-width="1.4" />
+        <rect x="265" y="25" width="195" height="120" rx="10" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <text x="362" y="62" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">intention-skills</text>
+        <text x="362" y="88" text-anchor="middle" fill="currentColor" font-size="12">6 opt-in agent skills</text>
+        <text x="362" y="108" text-anchor="middle" fill="currentColor" font-size="12">Cursor · Claude · Codex</text>
+
+        <line x1="460" y1="85" x2="495" y2="85" stroke="currentColor" stroke-width="1.4" />
+        <rect x="495" y="25" width="205" height="120" rx="10" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <text x="597" y="62" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">intention-loop-js</text>
+        <text x="597" y="88" text-anchor="middle" fill="currentColor" font-size="12">Node 22 TS + Playwright/CDP</text>
+        <text x="597" y="108" text-anchor="middle" fill="currentColor" font-size="12">1 JSONL log + 3-door reinforcer</text>
+      </svg>
+    </figure>
+
+    <section id="goals" aria-labelledby="h-goals">
+      <h2 id="h-goals">Goals</h2>
+      <ul>
+        <li>Fit the complete closed delivery loop on a single scannable <code>README.md</code> page where every refined mechanism appears as one numbered step or concise line.</li>
+        <li>Link every subsystem and foundational concept (<code>CAFE(S)</code>, spec rot, Git determinism, brownfield bootstrap, model independence, team scaling) to its own deep-dive page.</li>
+        <li>Define stack-agnostic JSON schemas (<code>trace-span.schema.json</code>, <code>review-verdict.schema.json</code>) so practitioners on any stack can implement a compliant harness.</li>
+      </ul>
+    </section>
+
+    <section id="non-goals" aria-labelledby="h-non-goals">
+      <h2 id="h-non-goals">Non-goals</h2>
+      <ul>
+        <li>Not shipping executable CLI binaries, database servers, or JS application code inside this specification repository.</li>
+        <li>Not requiring multi-person team ceremonies for solo adopters.</li>
+      </ul>
+    </section>
+
+    <section id="constraints" aria-labelledby="h-constraints">
+      <h2 id="h-constraints">Constraints &amp; Decisions</h2>
+      <ul>
+        <li data-bdr="BDR-001"><span class="tag">BDR-001</span> Pair both names: <strong>Intention Loop (Intention Driven Delivery)</strong>.</li>
+        <li data-bdr="BDR-002"><span class="tag">BDR-002</span> HTML intention pages are tied to their PR and frozen once merged.</li>
+        <li data-bdr="BDR-003"><span class="tag">BDR-003</span> Standardize business decision ledger as <code>BDR.md</code> with <code>BDR-NNN</code> IDs.</li>
+        <li data-bdr="BDR-004"><span class="tag">BDR-004</span> Keep <code>README.md</code> a single-page architecture index with progressive-disclosure links.</li>
+        <li data-bdr="BDR-005"><span class="tag">BDR-005</span> Solo execution is first-class; team scaling is additive.</li>
+        <li data-bdr="BDR-006"><span class="tag">BDR-006</span> Zero external database or mandatory CLI wrapper dependencies.</li>
+      </ul>
+    </section>
+
+    <section id="journeys" aria-labelledby="h-journeys">
+      <h2 id="h-journeys">Reader Journeys</h2>
+      <article class="card" data-journey="J1">
+        <h3><code>J1</code> · Informed practitioner scanning the architecture</h3>
+        <ol>
+          <li>Reader opens <code>README.md</code> and reads Steps 1–9 in under five minutes.</li>
+          <li>Every mechanism from the essay series is visible on that single page without forcing clicks, while unfamiliar concepts resolve in one click.</li>
+        </ol>
+      </article>
+      <article class="card" data-journey="J2">
+        <h3><code>J2</code> · Engineer porting the review &amp; runtime layer to another language</h3>
+        <ol>
+          <li>Engineer follows <code>porting/README.md</code>, <code>trace-span.schema.json</code>, and <code>review-verdict.schema.json</code>.</li>
+          <li>Engineer implements capability preflight (<code>UNVERIFIED</code>), correlation JSONL logging, and isolated review prompts without coupling to JavaScript.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

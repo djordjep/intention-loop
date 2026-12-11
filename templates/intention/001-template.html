@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Intention 001 · Proposal Title</title>
+  <!--
+    Intention Loop HTML Template
+    Semantic hooks required for Layer-0 intent review & Layer-5 runtime runners:
+      - #goals        : positive outcomes promised by this change
+      - #non-goals    : boundaries that must not move
+      - #constraints  : invariants citing data-bdr="BDR-NNN" or data-adr="ADR-NNN"
+      - #journeys     : <article data-journey="J1"> end-to-end user journeys
+    Lifecycle: editable while the authoring PR is open; immutable once merged.
+  -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    :root {
+      color-scheme: light dark;
+      interpolate-size: allow-keywords;
+      scrollbar-gutter: stable;
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+
+      --paper: light-dark(oklch(0.985 0 none), oklch(0.16 0 none));
+      --panel: light-dark(oklch(0.955 0 none), oklch(0.205 0 none));
+      --ink: light-dark(oklch(0.2 0 none), oklch(0.95 0 none));
+      --muted: light-dark(oklch(0.45 0 none), oklch(0.7 0 none));
+      --line: light-dark(oklch(0.84 0 none), oklch(0.3 0 none));
+      --accent: light-dark(oklch(0.47 0.13 230), oklch(0.74 0.12 230));
+      --accent-hover: color-mix(in oklch, var(--accent), var(--ink) 18%);
+      --accent-subtle: color-mix(in oklch, var(--accent) 12%, transparent);
+
+      --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", Palatino, Georgia, serif;
+      --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.35rem);
+      --text-h2: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --space-page: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--ui);
+      font-size: var(--text-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    h1, h2, h3, h4 { text-wrap: balance; font-family: var(--serif); margin: 0; }
+    h1 { font-size: var(--text-h1); }
+    h2 { font-size: var(--text-h2); }
+    h3 { font-size: 1.05rem; font-family: var(--ui); }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); touch-action: manipulation; }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover { color: var(--accent-hover); }
+    }
+    a:active { opacity: 0.78; }
+    :focus-visible { outline: max(2px, 0.08em) solid currentColor; outline-offset: 0.25em; }
+
+    .content-grid {
+      --gutter: 1.25rem;
+      --content: 48rem;
+      --breakout: 62rem;
+      display: grid;
+      grid-template-columns:
+        [full-width-start] minmax(var(--gutter), 1fr)
+        [breakout-start] minmax(0, calc((var(--breakout) - var(--content)) / 2))
+        [content-start] min(100% - var(--gutter) * 2, var(--content)) [content-end]
+        minmax(0, calc((var(--breakout) - var(--content)) / 2)) [breakout-end]
+        minmax(var(--gutter), 1fr) [full-width-end];
+      padding-block: var(--space-page);
+      row-gap: 1.5rem;
+    }
+    .content-grid > * { grid-column: content; }
+    .content-grid > .breakout { grid-column: breakout; }
+
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      padding-block: 1rem;
+      padding-inline: 1.15rem;
+      display: grid;
+      row-gap: 0.5rem;
+    }
+    .diagram-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      padding-block: 1.15rem;
+      padding-inline: 1.25rem;
+      overflow: clip;
+    }
+    section { display: grid; row-gap: 0.75rem; }
+    ul, ol { margin: 0; padding-inline-start: 1.3rem; display: grid; row-gap: 0.35rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding-block: 0.1rem;
+      padding-inline: 0.45rem;
+      border-radius: 0.35rem;
+      background: var(--accent-subtle);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="content-grid" data-intention-id="001" data-status="draft">
+    <p class="meta"><a href="index.html">← Catalog</a> · Intention <code>001</code> · Status: <code>draft</code> · Ledgers: <code>BDR-001</code></p>
+
+    <header>
+      <h1>Proposal Title</h1>
+      <p class="meta">One clear sentence stating what this substantial change proposes and why a queue card is not enough.</p>
+    </header>
+
+    <figure class="diagram-card breakout" aria-label="Architecture boundary diagram">
+      <svg viewBox="0 0 640 160" role="img" aria-labelledby="diagram-title">
+        <title id="diagram-title">Replace with the spatial boundary diagram for this change</title>
+        <rect x="20" y="36" width="170" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <text x="105" y="85" text-anchor="middle" fill="currentColor" font-size="14">Caller / UI</text>
+        <line x1="190" y1="80" x2="245" y2="80" stroke="currentColor" stroke-width="1.5" />
+        <rect x="245" y="36" width="170" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <text x="330" y="85" text-anchor="middle" fill="currentColor" font-size="14">Changed Boundary</text>
+        <line x1="415" y1="80" x2="470" y2="80" stroke="currentColor" stroke-width="1.5" />
+        <rect x="470" y="36" width="150" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <text x="545" y="85" text-anchor="middle" fill="currentColor" font-size="14">Store / Queue</text>
+      </svg>
+    </figure>
+
+    <section id="goals" aria-labelledby="h-goals">
+      <h2 id="h-goals">Goals</h2>
+      <ul>
+        <li>State each positive capability or behavior change concisely.</li>
+      </ul>
+    </section>
+
+    <section id="non-goals" aria-labelledby="h-non-goals">
+      <h2 id="h-non-goals">Non-goals</h2>
+      <ul>
+        <li>Name adjacent areas builders must leave untouched in this PR.</li>
+      </ul>
+    </section>
+
+    <section id="constraints" aria-labelledby="h-constraints">
+      <h2 id="h-constraints">Constraints &amp; Decisions</h2>
+      <ul>
+        <li data-bdr="BDR-001"><span class="tag">BDR-001</span> Product rule or boundary that constrains implementation.</li>
+        <li data-adr="ADR-001"><span class="tag">ADR-001</span> Technical or runtime budget invariant enforced at Layer 1 or Layer 4.</li>
+      </ul>
+    </section>
+
+    <section id="journeys" aria-labelledby="h-journeys">
+      <h2 id="h-journeys">User Journeys (Layer-5 Oracle)</h2>
+      <article class="card" data-journey="J1">
+        <h3><code>J1</code> · Primary happy journey</h3>
+        <ol>
+          <li>Given precondition, actor performs action.</li>
+          <li>System crosses real boundary and records correlation trace without silent retries or N+1 bursts.</li>
+          <li>Actor observes expected outcome.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
