@@ -52,7 +52,7 @@ Adopting the full loop adds plain files in Git — zero external databases or ma
 - `adr/ADR-NNN-<slug>.md` — Technical Architecture Decision Records ([template](templates/adr/ADR-000-template.md)).
 - `misuse/` (and/or purpose-scoped catalogs like `owasp/`) — Growing Layer-5 adversarial, security & seam suites matched to project type ([starter catalogs](templates/misuse/README.md)).
 - Existing stack linters, test runner, `docker-compose.yml`, and `.logs/runs/<correlation-id>.jsonl` (gitignored transient digests).
-- Opt-in agent skills (`intention-skills` companion repo) + one check line in `AGENTS.md`.
+- Opt-in agent skills ([`intention-skills`](https://github.com/djordjep/intention-skills) companion repo) + one check line in `AGENTS.md`.
 
 ---
 
@@ -72,7 +72,7 @@ Adopting the full loop adds plain files in Git — zero external databases or ma
 ### Comparisons & Ecosystem
 - **[GitHub Spec Kit vs. Intention Loop](map/spec-kit.md)** — Detailed mapping, pros/cons, and migration path for teams using `specify init`.
 - **[MCP Spec Databases (Memex) vs. Git-Native Loop](map/spec-databases.md)** — Trade-offs between hosted Postgres/`pgvector` spec servers and atomic Git branches.
-- **Companion repositories:** `intention-skills` (modular opt-in agent skills) · `intention-loop-js` (working Node 24 TS + Playwright/CDP closed-loop reference app and harness).
+- **Companion repositories:** [`intention-skills`](https://github.com/djordjep/intention-skills) (modular opt-in agent skills) · [`intention-loop-js`](https://github.com/djordjep/intention-loop-js) (working Node 24 TS + Playwright/CDP closed-loop reference app and harness).
 
 ---
 

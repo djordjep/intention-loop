@@ -2,7 +2,7 @@
 
 **Purpose:** Enable an engineer working in **JavaScript/TypeScript, Python, Go, Rust, Ruby, Java, or .NET** to build a compliant review, runtime-logging, and bug-reinforcement layer without coupling to a specific framework.
 
-*(Reference implementation for JS/TS + Playwright/CDP lives in the sibling repository `intention-loop-js`.)*
+*(Reference implementation for JS/TS + Playwright/CDP lives in the sibling repository [`intention-loop-js`](https://github.com/djordjep/intention-loop-js).)*
 
 ---
 
