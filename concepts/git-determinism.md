@@ -21,7 +21,7 @@ In **Intention Loop**, four artifacts travel together atomically on the branch a
 
 1. **Frozen human intent (`intention/NNN-*.html` + `BDR.md` + `adr/`):** What we proposed, which journeys were promised, and why trade-offs were accepted at that exact moment.
 2. **Derived application code:** Treated as a replaceable derivative generated from the frozen intention.
-3. **Versioned containerized environment (`Dockerfile` + `docker-compose.yml`):** Pins service topologies, database migrations, queues, and system dependencies inside Git ([Regime 1 runtime](../loop/06-observed-runtime.md#regime-1-instrumented-docker-monorepo-16-services)).
+3. **Versioned containerized environment & forward schema migrations (`Dockerfile` + `docker-compose.yml` + numbered migrations):** Pins service topologies, forward-only database migrations (upgrading existing state deterministically while read-only `doctor` probes verify schema currency without mutating data), shared-store coordination state across replicas (`BDR-013`), and system dependencies inside Git ([Regime 1 runtime](../loop/06-observed-runtime.md#regime-1-instrumented-docker-monorepo-16-services)).
 4. **Provenance-tagged verification (`tests` + catalogs + Layer-1 configs):** Exact deterministic gates and adversarial journeys certifying that commit.
 
 ## What atomic Git determinism buys

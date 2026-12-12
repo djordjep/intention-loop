@@ -44,9 +44,11 @@ flowchart TD
    - *Broken object/tenant authorization (BOLA/IDOR):* swapping resource and tenant IDs across URL paths, query strings, and JSON payloads.
    - *Injection & payload abuse:* oversized payloads, malformed content-types, SQL/command/template metacharacters, prototype-pollution keys.
    - *Auth & rate boundaries:* expired/replayed tokens, missing scopes, concurrent burst requests probing rate limiters and lock contention.
-3. **`ops-and-docs/` (Operational & documentation truthfulness — universal):**
-   - *README / CLI truthfulness:* executing literal setup, migration, and CLI commands from `README.md` after config changes.
-   - *Graceful degradation:* upstream timeout or queue retry behavior verified via correlation JSONL traces.
+3. **`ops-and-docs/` (Operational, multi-process & documentation truthfulness — universal):**
+   - *README / CLI truthfulness:* executing literal setup, migration, and CLI commands from `README.md` after config changes, while verifying diagnostic `doctor` checks stay strictly read-only.
+   - *Overlapping workers & lease fencing (`BDR-013`):* pausing an active lease-holder (`SIGSTOP`) past lease expiry while a second worker claims and finishes the job, then resuming (`SIGCONT`) to prove epoch fencing rejects stale writes and duplicate side effects.
+   - *Unknown upstream outcomes & crash-loop parking (`BDR-013`):* timing out an outbound call after the upstream side effect already landed (verifying reconciliation lookup prevents double execution, and final-attempt timeouts enter lookup-only reconciliation rather than blind failure) plus `SIGKILL` mid-attempt crash loops proving durable pre-call attempt counters park poisoned jobs cleanly.
+   - *In-place schema upgrade:* opening a fixture database populated at schema version `N-1`, running forward migrations to `N`, and verifying existing rows survive intact.
 4. **Domain-specific catalogs (optional, e.g., `billing-invariants/`, `privacy-gdpr/`):**
    - Added only when the domain warrants permanent cross-feature invariants (idempotent webhook replay, PII redaction in `.logs/runs/*.jsonl`).
 

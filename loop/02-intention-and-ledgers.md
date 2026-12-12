@@ -8,7 +8,7 @@
 
 ## PR-frozen lifecycle (what is non-optional)
 
-- **Editable on the branch, frozen on merge (`BDR-010`):** `intention/014-checkout-retry.{html,md}` evolves freely during grounding, spikes, and mid-build escalations on its pull request. Once merged, `014` is **immutable history** paired forever with the commit's derived code and Docker runtime ([Git determinism](../concepts/git-determinism.md)). Later changes open `intention/027-...` and update status in `intention/index.{html,md}`.
+- **Editable on the branch, frozen at the merge-base (`BDR-010`, `BDR-012`):** Mechanically, "frozen" means **present at the merge-base with the integration branch** (`git merge-base HEAD origin/main`). Any intention page that already existed at the merge-base fails Layer 1 if modified, renamed, or deleted. A page added on the current feature branch (along with `intention/index.{html,md}`) remains freely editable in place across grounding, spikes, multi-commit builds, and review escalations until the PR merges as [one atomic package](09-bug-reinforcer.md#atomic-git-merge). Once on `main`, `014` is **immutable history** paired forever with that commit's derived code and runtime ([Git determinism](../concepts/git-determinism.md)); later changes open `intention/027-...` and update status in `intention/index.{html,md}`.
 - **No chat dumps in the proposal:** Discord, Slack, or call transcripts never go into the page; distill them into `BDR.md` or `adr/` first.
 
 ## Format is optional: HTML visual canvas vs. Markdown

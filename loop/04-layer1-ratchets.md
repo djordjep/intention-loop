@@ -28,7 +28,12 @@ Turning strict linters onto a four-year-old commercial repository dumps thousand
 
 1. Scan the existing codebase and shipped surfaces to extract the **current baseline contract**.
 2. Quarantine legacy exceptions explicitly (baseline ignore map or per-path ratchet).
-3. Enforce strict zero-token gates on every touched or newly added diff so the codebase ratchets forward without freezing feature delivery.
+3. Enforce strict zero-token gates on **every file touched since the merge-base with the integration branch** (`merge-base(HEAD, origin/main)..HEAD` plus untracked working-tree files — `BDR-012`), never `HEAD~1` (which silently re-quarantines earlier commits on a multi-commit feature branch). Once touched on the branch, a file must leave quarantine cleanly before merge.
+
+## Merge-base intention & secret-scan gates
+
+- **Frozen-intention gate (`BDR-010`, `BDR-012`):** Diff `intention/` against the merge-base. Modifying, renaming, or deleting any `intention/NNN-*` file that existed at the merge-base fails Layer 1 immediately; newly added `intention/NNN-*` files and `intention/index.{html,md}` are permitted on the branch.
+- **Gitignore-aware secret scanning (`BDR-012`):** Secret scanners inspect **all git-tracked files** (catching force-added files such as `git add -f .env.local`) plus **unignored untracked files** (`git ls-files --others --exclude-standard`). Local gitignored `.env` files are excluded so developers following `README.md` credential setup never trip Layer 1 locally.
 
 ## Adaptive CSS and token gates
 
