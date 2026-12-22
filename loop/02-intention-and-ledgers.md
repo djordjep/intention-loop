@@ -26,10 +26,17 @@ Both formats obey the exact same rule: **PR-scoped and frozen on merge**, never 
 
 To make proposals deterministic for both human eyes and automated Layer-0 / Layer-5 tools (and to guide skills assisting in page creation), every page exposes four standard sections and named journey IDs (`J1`, `J2`, ...):
 
-- **In HTML (`001-template.html`):** `id="goals"`, `id="non-goals"`, `id="constraints"` (with `data-bdr="BDR-NNN"` / `data-adr="ADR-NNN"`), and `id="journeys"` containing `<article data-journey="J1">`.
-- **In Markdown (`001-template.md`):** `## Goals`, `## Non-Goals`, `## Constraints` (citing `BDR-NNN` / `ADR-NNN` inline), and `## Journeys` containing `### J1: <Title>`.
+- **In HTML (`001-template.html`):** `id="goals"`, `id="non-goals"`, `id="constraints"` (with `data-bdr="BDR-NNN"` / `data-adr="ADR-NNN"`), and `id="journeys"` containing `<article data-journey="J1">` — plus optional `id="touched-contracts"` in multi-team repositories (`BDR-016`).
+- **In Markdown (`001-template.md`):** `## Goals`, `## Non-Goals`, `## Constraints` (citing `BDR-NNN` / `ADR-NNN` inline), and `## Journeys` containing `### J1: <Title>` — plus optional `## Touched Contracts` in multi-team repositories (`BDR-016`).
 
 Layer-5 runners execute each journey and cite it in correlation logs and test provenance (`intention/014-checkout-retry.html#J1` or `intention/014-checkout-retry.md#j1`).
+
+### Optional multi-team hook: `#touched-contracts` & pre-build Draft Intention PRs (`BDR-016`)
+
+In solo and single-squad repositories, the four core sections above suffice. When multiple squads work concurrently in one shared repository:
+
+- Add `id="touched-contracts"` / `## Touched Contracts` listing any shared Layer-3 ports/interfaces (`contracts/InvoicePort.ts`), relational tables/migrations (`invoices`), or shared catalogs this change expects to touch.
+- Open a lightweight **intention-only Draft PR** right after Step 2/3 *before* unleashing Step-5 code generation so neighboring squads running [`grill-intention`](03-ground-and-spike.md#multi-team-grounding-against-in-flight-draft-intention-prs-bdr-016) spot shared-seam overlaps at the diagram in minutes rather than after thousands of generated lines.
 
 ## BDR and ADR ledgers
 

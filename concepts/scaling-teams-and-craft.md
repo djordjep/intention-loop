@@ -46,6 +46,19 @@ When scaling beyond solo work, **a self-organizing trio (3 engineers)** is the s
 
 ---
 
+## Multi-squad seams in one shared repository (`BDR-016`)
+
+Once four or five trios share one modular monorepo, classic OOP encapsulation and vertical slices prevent ~80% of parallel agent collisions — eliminating the central God-file switchboards (`routes.py`, `OrderService.ts`) that drive teams toward 1990s-style edit-time file locks. The remaining ~20% are **five genuine cross-squad seams**: (1) shared relational tables and migration ordering, (2) simultaneously evolving Layer-3 ports (`contracts/InvoicePort.ts`), (3) composition roots and shared registries, (4) zero-file Layer-4 runtime/DOM cascade budgets, and (5) Layer-0 temporal blindness across unmerged branches.
+
+Keep parallel squads Git-deterministic without live file-lock daemons or cross-laptop uncommitted prompt-delta whispers through four rules:
+
+1. **[Layer-1 vertical-slice ratchets](../loop/04-layer1-ratchets.md#vertical-slice-boundaries--anti-rigidity-ratchets-bdr-016):** Ban cross-slice internal imports (`slices/a/**` → `slices/b/**`), use additive timestamped migrations, and treat recurring file overlaps as an Open-Closed refactoring trigger.
+2. **[Pre-build Draft Intention PRs (`#touched-contracts`)](../loop/02-intention-and-ledgers.md#optional-multi-team-hook-touched-contracts--pre-build-draft-intention-prs-bdr-016):** Open an intention-only Draft PR before Step-5 generation and point [`grill-intention`](../loop/03-ground-and-spike.md#multi-team-grounding-against-in-flight-draft-intention-prs-bdr-016) at `main` plus open `intention/*` Draft PRs so squads collide at the diagram in ten minutes.
+3. **[20-line Contract-First seam commits](../loop/05-build-and-escalate.md#multi-team-contract-first-seams--slice-ownership-fences-bdr-016):** Merge agreed shared port/schema expansions to `main` first, then run slice builders in isolated worktrees guarded by an `ESCALATE_LAYER_0` fence on undeclared `contracts/` or `migrations/` edits.
+4. **[Merge-queue runtime recomposition](../loop/08-misuse-and-recomposition.md#merge-queue-recomposition-for-parallel-branches-bdr-016):** Run `verify:runtime` correlation trace budgets and Layer-5 catalogs on combined `main + PR_A + PR_B` candidates to catch zero-file runtime and `360px` DOM collisions before landing.
+
+---
+
 ## Four honest limits the method does not solve
 
 1. **AI adoption alone is not the cause of burnout (DORA 2025):** Unbounded quotas without discretion and an unowned review budget are.

@@ -14,6 +14,12 @@ Every function can satisfy its contract, every schema can typecheck, and every i
 2. **Runtime:** Do real boundaries stay clean in `.logs/runs/<correlation_id>.jsonl` (and CDP profiles when a UI exists), including retries, timeouts, and query budgets?
 3. **Use:** Do real callers/users complete every `#journeys` path end to end without breaking active verification catalogs?
 
+### Merge-queue recomposition for parallel branches (`BDR-016`)
+
+Zero overlapping files between two pull requests does **not** mean zero collision: Squad A can raise payment retry attempts in `slices/billing/retry.ts` while Squad B tightens checkout timeouts in `slices/checkout/timeout.ts` — touching zero shared files, passing every isolated branch check, and deadlocking or blowing SQL/DOM budgets the moment both land together.
+
+In multi-team repositories, run [Step-6 runtime correlation trace budgets](06-observed-runtime.md) (`verify:runtime`) and active Layer-5 catalogs in the **merge queue** against the combined candidate (`main + PR_A + PR_B`) before advancing `main`.
+
 ---
 
 ## Modular, purpose-scoped catalogs

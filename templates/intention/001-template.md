@@ -25,6 +25,13 @@ flowchart LR
 - **`BDR-001`:** Product or business invariant this implementation must obey.
 - **`ADR-001`:** Technical, latency, or architectural boundary constraint.
 
+<!-- Optional in multi-team repos (BDR-016): list shared ports/tables before opening a pre-build Draft PR
+## Touched Contracts
+
+- `contracts/ExamplePort.ts`
+- `migrations/` (`example_table`)
+-->
+
 ## Journeys
 
 ### J1: Primary happy path

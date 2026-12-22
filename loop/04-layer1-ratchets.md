@@ -35,6 +35,14 @@ Turning strict linters onto a four-year-old commercial repository dumps thousand
 - **Frozen-intention gate (`BDR-010`, `BDR-012`):** Diff `intention/` against the merge-base. Modifying, renaming, or deleting any `intention/NNN-*` file that existed at the merge-base fails Layer 1 immediately; newly added `intention/NNN-*` files and `intention/index.{html,md}` are permitted on the branch.
 - **Gitignore-aware secret scanning (`BDR-012`):** Secret scanners inspect **all git-tracked files** (catching force-added files such as `git add -f .env.local`) plus **unignored untracked files** (`git ls-files --others --exclude-standard`). Local gitignored `.env` files are excluded so developers following `README.md` credential setup never trip Layer 1 locally.
 
+## Vertical-slice boundaries & anti-rigidity ratchets (`BDR-016`)
+
+Recurring file collisions between parallel coding agents on central switchboards (`routes.ts`, `OrderService.ts`, shared `types.ts` dumping grounds) are an architectural rigidity smell, not a missing file-lock daemon:
+
+- **Enforce vertical-slice import boundaries statically:** Feature slices (`slices/discounts/**`) may never import internals from sibling slices (`slices/tax/**`) — only narrow shared ports (`contracts/**`).
+- **Additive, timestamp-prefixed migrations:** Prefer timestamp-prefixed, expand-only forward migrations over sequential integer filenames (`0024_...`) and declarative slice registration over hand-edited central route switchboards.
+- **Collision-to-OCP refactor trigger:** Whenever two independent features collide on the same implementation file twice in a sprint, treat that overlap as a Layer-1 refactor trigger to extract a narrow port (Open-Closed Principle) rather than parking an edit-time file lock in front of a God file.
+
 ## Adaptive CSS and token gates
 
 Eliminate 90% of OS × Browser × Viewport variance before a browser even boots:

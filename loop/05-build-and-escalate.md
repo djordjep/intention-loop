@@ -37,3 +37,11 @@ Do not wait until pull-request review to discover an agent routed around an arch
 
 1. **Conform locally (`CONFORM_LOCALLY`, stay in Layers 1–4):** Snap back to an approved token, module contract, adaptive CSS primitive, or query/runtime budget.
 2. **Escalate upward (`ESCALATE_LAYER_0`, return to humans):** Pause generation, surface the violated constraint and rendered evidence, and wait for human approval. Approved departures update `intention/NNN-*.html` + `BDR.md`/`adr/` and promote the new rule into Layer-1 config. Silent local workarounds are forbidden.
+
+## Multi-team Contract-First seams & slice-ownership fences (`BDR-016`)
+
+When multiple squads build adjacent vertical slices in one repository:
+
+- **Synthesize against committed contracts — never live uncommitted scratchpad whispers:** Streaming `300`-token live edit deltas across uncommitted developer laptops couples Branch B to an experiment Branch A may `git checkout .` ten minutes later, breaking [Git determinism](../concepts/git-determinism.md).
+- **Two-step Contract-First seam PRs:** When [Step-3 grounding](03-ground-and-spike.md#multi-team-grounding-against-in-flight-draft-intention-prs-bdr-016) spots two in-flight intentions touching the same shared port (`contracts/InvoicePort.ts`) or relational table, separate **contract evolution** from **slice synthesis**: merge a ~20-line Contract-First / expand-only schema PR (with contract stub/test) to `main` first, rebase both worktrees onto that real Git commit, and run each squad's slice builders in complete isolation.
+- **Architectural boundary fence (`ESCALATE_LAYER_0` on undeclared `contracts/` or `migrations/`):** Instead of timestamp-racing edit-time file locks, wire local pre-write hooks or MCP gates to check whether the active branch's intention declares write ownership (`#touched-contracts`) over `contracts/**` or `migrations/**`. If a slice builder working inside `slices/discounts/` attempts to tweak an undeclared shared contract to make local tests pass, block the edit immediately and force `ESCALATE_LAYER_0`.
